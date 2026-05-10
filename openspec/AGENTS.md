@@ -12,8 +12,8 @@ If stuck in a prompt loop:
 ### Key Credentials (fill before running)
 | Variable | Value |
 |----------|-------|
-| WIFI_SSID | `TP-Link_Guest_2B57` (2.4GHz, Pi compatible - NOT the _5G variant) |
-| WIFI_PASS | `` (open network, no password) |
+| WIFI_SSID | `家里网络` (main network, 2.4GHz) |
+| WIFI_PASS | `5438364723!?$@` |
 | PI_HOSTNAME | `pihole` |
 | PI_STATIC_IP | `192.168.1.250` (outside DHCP range) |
 | ROUTER_IP | `192.168.1.1` (likely) |
