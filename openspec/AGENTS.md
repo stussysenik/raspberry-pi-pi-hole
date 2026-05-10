@@ -13,11 +13,11 @@ If stuck in a prompt loop:
 | Variable | Value |
 |----------|-------|
 | WIFI_SSID | `TP-Link_Guest_2B57` (2.4GHz, Pi compatible - NOT the _5G variant) |
-| WIFI_PASS | `<ASK USER>` |
+| WIFI_PASS | `` (open network, no password) |
 | PI_HOSTNAME | `pihole` |
 | PI_STATIC_IP | `192.168.1.250` (outside DHCP range) |
 | ROUTER_IP | `192.168.1.1` (likely) |
-| ADMIN_PASSWORD | `<ASK USER OR GENERATE>` |
+| ADMIN_PASSWORD | `ODYiffJE3HkbsOoz` |
 
 ### The Loop Pattern
 ```
