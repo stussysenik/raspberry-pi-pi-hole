@@ -70,14 +70,21 @@ def configure_boot(mount, dry=False):
         run(f"sudo touch {ssh_path}")
 
     # config.txt — dwc2 overlay for USB gadget
+    # CRITICAL: dr_mode=peripheral forces USB into gadget mode (Pi Zero 2 W specific)
     config_path = os.path.join(mount, "config.txt")
     if not dry:
         with open(config_path, "r") as f:
             content = f.read()
         if "dtoverlay=dwc2" not in content:
-            run(f"echo 'dtoverlay=dwc2' | sudo tee -a {config_path}")
+            # Add under [all] section so it applies to ALL Pi models including Zero 2 W
+            run(f"echo '' | sudo tee -a {config_path}")
+            run(f"echo '[all]' | sudo tee -a {config_path}")
+            run(f"echo 'dtoverlay=dwc2,dr_mode=peripheral' | sudo tee -a {config_path}")
+        elif "dr_mode=peripheral" not in content:
+            # Overlay exists but missing dr_mode — fix it in place
+            run(f"sudo sed -i 's/dtoverlay=dwc2/dtoverlay=dwc2,dr_mode=peripheral/' {config_path}")
     else:
-        print(f"[DRY] Append dtoverlay=dwc2 to {config_path}")
+        print(f"[DRY] Ensure 'dtoverlay=dwc2,dr_mode=peripheral' under [all] in {config_path}")
 
     # cmdline.txt — g_ether for USB Ethernet gadget
     cmdline_path = os.path.join(mount, "cmdline.txt")

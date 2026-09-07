@@ -1,10 +1,11 @@
 # Pi-hole on Raspberry Pi Zero 2 W — OpenSpec
 
 ## Status: Active — Board Diagnosis Phase
-**Network**: 192.168.1.0/24 (TP-Link Archer C6 at .1)  
-**Pi-hole IP**: 192.168.1.250  
-**Strategy**: Pi-hole DHCP server (router DHCP disabled)  
-**Connection**: WiFi (`家里网络`) primary + USB Ethernet gadget fallback
+**Network**: 192.168.1.0/24 (Zyxel router at .1 → Deco Mesh X50 extends range)
+**WiFi**: `FULALA` (2.4GHz, password: 88888888)
+**Pi-hole IP**: 192.168.1.250
+**Strategy**: Pi-hole DHCP server (router DHCP disabled)
+**Connection**: WiFi (`FULALA`) primary + USB Ethernet gadget fallback
 
 ---
 
